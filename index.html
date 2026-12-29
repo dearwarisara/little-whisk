@@ -2223,12 +2223,12 @@ const kitchen21=(()=>{
  step('place','เรียงมันฝรั่งซ้อนเกยกัน','tin','tin',{from:raw('potato')});pour('sauce','ราดซอสครีม','tin','tin');
  add('cheese','ขูดชีสให้ทั่วหน้า','tin','tin','cheese','grate',70);heat('อบกราแตงจนหน้าเหลือง','tin','tin','bake','gratin');scoop('tin','ตักกราแตงลงจาน',true);break;
  case 12:
- chop('shrimp','แกะเปลือกกุ้ง','shrimp','peel',6);chop('herb','หั่นตะไคร้กับข่า');
+ chop('shrimp','แกะเปลือกกุ้ง','shrimp','peel',6);chop('shrimp','ผ่าหลังกุ้งและเอาเส้นดำออก','shrimp','cut',6);chop('herb','หั่นตะไคร้กับข่า');
  add('stock','เติมน้ำซุป','main','pot');pour(raw('herb'),'ใส่สมุนไพร','main','pot');heat('ต้มให้กลิ่นสมุนไพรออก','main','pot');
  add('mushroom','ใส่เห็ด','main','pot');add('paste','ใส่น้ำพริกเผา','main','pot','chilipaste');stir('คนให้น้ำพริกเผาละลาย','main','pot','whisk');
  add('sauce','เติมน้ำปลา','main','pot');pour(raw('shrimp'),'ใส่กุ้ง','main','pot');heat('ต้มกุ้งจนสุก','main','pot');step('off','ปิดไฟก่อนปรุงมะนาว','main','pot');
  add('limejuice','บีบมะนาว','main','pot','limejuice','squeeze',25);scoop('main','ตักต้มยำลงชาม');greens();break;
- case 13:
+ case 13:chop('shrimp','แกะเปลือกกุ้ง','shrimp','peel',6);chop('shrimp','ผ่าหลังกุ้งและเอาเส้นดำออก','shrimp','cut',6);
  let noodles=raw('noodle','noodles');step('soak','แช่เส้นผัดไทยให้นิ่ม',noodles,'bowl',{from:noodles});step('strain','สะเด็ดน้ำเส้น','drained','bowl',{from:noodles});
  chop('tofu','หั่นเต้าหู้');add('sugar','ใส่น้ำตาลปี๊บ','sauce','pot','palmSugar');heat('เคี่ยวน้ำตาลปี๊บ','sauce','pot');add('sauce','เติมมะขามและน้ำปลา','sauce','pot');
  oil();add('shrimp','ใส่กุ้งลงกระทะ');heat('จี่กุ้งให้สุก');step('scoop','ตักกุ้งพักไว้','reserved','plate',{from:'main',filter:'shrimp'});
@@ -2250,7 +2250,7 @@ const kitchen21=(()=>{
  chop('eggplant','หั่นมะเขือ');add('coconut','เทหัวกะทิ','main','pot','coconut');heat('เคี่ยวหัวกะทิ','main','pot');add('paste','ใส่พริกแกงเขียวหวาน','main','pot','greenpaste');stir('ผัดพริกแกงกับกะทิ','main','pot');
  add('chicken','ใส่ไก่','main','pot');stir('คลุกไก่กับพริกแกง','main','pot');add('coconut','เติมกะทิส่วนที่เหลือ','main','pot','moreCoconut');add('stock','เติมน้ำซุป','main','pot');
  pour(raw('eggplant'),'ใส่มะเขือ','main','pot');add('sauce','ปรุงรสแกง','main','pot');heat('เคี่ยวไก่และมะเขือ','main','pot');add('leaf','ใส่ใบโหระพา','main','pot');scoop('main','ตักแกงเขียวหวานลงชาม');break;
- case 16:
+ case 16:chop('shrimp','แกะเปลือกกุ้ง','shrimp','peel',6);chop('shrimp','ผ่าหลังกุ้งและเอาเส้นดำออก','shrimp','cut',6);
  chop('pine','ปอกสับปะรด','pine','peel');chop('pine','หั่นสับปะรด');chop('onion','สับหอม');oil();add('shrimp','ใส่กุ้ง');heat('จี่กุ้ง');pour(raw('onion'),'เติมหัวหอม');stir('ผัดหอมให้หอม');egg('main','pan','riceEgg',24);stir('ยีไข่');
  add('rice','ใส่ข้าวสุก','main','pan','cookedRice','pour',230);add('curry','โรยผงกะหรี่','main','pan','curry','sprinkle');add('sauce','เติมซอสปรุงรส');stir('ผัดข้าวให้เป็นเม็ด');
  pour(raw('pine'),'ใส่สับปะรด');add('nut','เติมเม็ดมะม่วงหิมพานต์','main','pan','nut','sprinkle');stir('คลุกข้าวกับสับปะรด');scoop();break;
@@ -2278,7 +2278,7 @@ const kitchen21=(()=>{
  };
  // Populate the recipe book with the exact gameplay sequence, without starting a game.
  const keep=K.makeRecipe;let data=[];
- for(let i=0;i<20;i++){K.items=[];K.inventory={};K.nextId=1;data[i]=keep(i);steps[i]=data[i].map(s=>s.id);for(let s of data[i])info[s.id]=[s.title,K.hints[s.action]]}
+ for(let i=0;i<20;i++){K.items=[];K.inventory={};K.nextId=1;data[i]=keep(i);steps[i]=data[i].map(s=>s.id);for(let s of data[i])info[s.id]=[s.title,s.kind==='shrimp'&&s.vessel==='board'?'ลากลงทีละตัวให้ครบ 6 ตัว':K.hints[s.action]]}
  K.items=[];K.inventory={};K.nextId=1;K.recipes=data;
 })();
 
@@ -2933,8 +2933,7 @@ K.release=p=>{
  if(['cut','peel','grate'].includes(a)&&s.vessel==='board'){
  let x=220+K.count*43;
  if(h.start.y<210&&p.y-h.start.y>32&&h.start.x>145&&h.start.x<455&&p.x>130&&p.x<470){
- K.count++;for(let b of K.units(s.from)){if(a==='peel')b.peeled=K.count/4;else b.cut=K.count/4}
- K.sound('cut',25);K.updateProgress(K.count/4)
+ K.count++;cutStamp23=K.time;const strokes=stroke23();K.units(s.from).forEach((b,j)=>{let f=s.kind==='shrimp'?Number(j<K.count):K.count/strokes;if(a==='peel')b.peeled=f;else b.cut=f});K.sound('cut',25);K.updateProgress(K.count/strokes)
  }
  }else if(['scoop','place'].includes(a)){
  if(K.phase===2&&h.placing){if(p.x-h.start.x>19)K.setFlight(p);else $('#hint').textContent='ขยับขวาเพื่อเอียงปล่อยอาหารลงจาน'}
@@ -3199,6 +3198,124 @@ K.drawTransfer=()=>{
  const size=s.whole?105:65
  portionArt(art,-4*land,6*land,size,size*.8,0,lift*(1-land))
  g.restore()
+}
+
+
+const produce23=['tomato','onion','carrot','potato','garlic','eggplant','berry','tofu','herb','pine','mango','papaya','shrimp']
+const prep23={}
+for(let i=0;i<36;i++){let im=new Image;im.src='prep-'+i+'.png';prep23[i]=im}
+const foods23={
+ tomato:[0,9,152,127,31],onion:[1,10,145,130,21],carrot:[2,11,220,77,22],potato:[3,12,172,115,29],garlic:[4,13,116,99,14],eggplant:[5,14,147,131,32],berry:[6,15,126,134,30],tofu:[7,16,176,122,28],herb:[8,17,222,105,24],pine:[22,25,187,128,25],mango:[21,24,184,119,36],papaya:[23,26,200,107,22],shrimp:[18,19,180,137,49]}
+function paint23(i,x,y,w,h,angle=0,alpha=1,shadow=true){
+ const im=prep23[i];if(!im?.naturalWidth||alpha<=0)return
+ g.save();g.globalAlpha*=clamp(alpha);g.translate(x,y);g.rotate(angle)
+ if(shadow){g.shadowColor='#5b331a40';g.shadowBlur=4;g.shadowOffsetY=2}
+ g.drawImage(im,-w/2,-h/2,w,h);g.restore()
+}
+const oldItem23=K.item,oldBoard23=K.rawBoard,oldEnter23=K.enter
+K.item=(b,scale=1)=>{
+ const data=foods23[b.kind]
+ if(!data||b.body||b.liquid||b.scrambled||b.kind==='papaya'||(!b.cut&&b.kind!=='shrimp')||!prep23[data[1]].naturalWidth)return oldItem23(b,scale)
+ let w=data[4]*scale*b.w*(1-.5*b.blend),x=b.x,y=b.y-(b.height||0),a=b.a
+ if(b.kind==='shrimp'){
+ const q=easePlate((b.cook-.05)/.79)
+ paint23(19,x,y,w,w*.88,a,1-q,false);paint23(20,x,y,w,w*.88,a,q,false)
+ return
+ }
+ const im=prep23[data[1]],h=w*clamp(im.naturalHeight/im.naturalWidth,.5,1.3)
+ paint23(data[1],x,y,w,h,a,1-b.blend,false)
+}
+let cutStamp23=-900
+K.enter=()=>{
+ oldEnter23();cutStamp23=-900
+ const s=K.stage
+ if(s?.kind==='shrimp'&&s.vessel==='board')$('#hint').textContent=s.action==='peel'?'ลากลงตามแนวเปลือกเพื่อแกะกุ้งทีละตัว':'ลากมีดลงตามแนวหลังกุ้งเพื่อดึงเส้นดำออก'
+}
+const stroke23=()=>K.stage.kind==='shrimp'?K.units(K.stage.from).length:4
+function tool23(x,mode,progress){
+ let y=105+134*progress
+ g.save();g.setLineDash([5,6]);path([[x,106],[x,239]],'#fff9e5ed',2.5);g.restore()
+ path([[x-6,232],[x,241],[x+6,232]],'#fff9dc',3)
+ if(mode==='peel'&&K.stage.kind==='shrimp')hand(4,x,y,.13,174)
+ else if(mode==='peel')paint23(34,x+53,y,152,59)
+ else if(mode==='grate')K.grater(x,y)
+ else paint23(33,x-11,y+26-46*progress,144,32,-1.56+.05*progress,1)
+}
+K.rawBoard=()=>{
+ const s=K.stage,list=K.units(s.from),kind=s.kind||list[0]?.kind,data=foods23[kind]
+ if(!data||!prep23[data[0]].naturalWidth)return oldBoard23()
+ K.boardPieces=list
+ const [whole,piece,w,h]=data,N=stroke23(),n=K.count,mode=s.action,hold=K.hold
+ let drag=hold?.p?clamp((hold.p.y-hold.start.y)/105):0,age=clamp((K.time-cutStamp23)/305),q=easePlate(age),amount=n>0?n-1+q:0
+ let active=n<N&&!K.lock,tx=300-w*.5+w*(n+1)/(N+1)
+ if(kind==='shrimp'){
+  const peel=mode==='peel'
+  for(let j=0;j<N;j++){
+   const f=clamp(amount-j)
+   if(j>n&&active)paint23(peel?18:19,171+(j%2)*31,123+Math.floor(j/2)*44,44,39,j*.28)
+   if(j<n){
+    let a=300+(404+(j%2)*35-300)*f,b=177+(128+Math.floor(j/2)*49-177)*f-17*Math.sin(Math.PI*f)
+    paint23(19,a,b,151-99*f,132-85*f,.25*f)
+    if(peel)paint23(32,236-j%2*33,241-(j%3)*15,42,32,j,f)
+    else path([[a-21*f,b],[a-30*f,b-10],[a-38*f,b+3]],'rgba(74,44,28,'+(1-f)+')',1.5)
+   }
+  }
+  if(active){
+   let fade=n?q:1
+   paint23(19,300,171,151,132,0,fade*(peel?drag:1))
+   if(peel)paint23(18,300+drag*26,171+drag*12,174,145,drag*.2,fade*(1-drag*.86))
+   else{g.save();g.globalAlpha*=fade*(1-drag);g.strokeStyle='#623d2f';g.lineWidth=2;g.beginPath();g.moveTo(320,115);g.bezierCurveTo(244,119,218,204,305,222);g.stroke();g.restore()}
+   tool23(peel?300:268,mode,drag)
+  }
+  return
+ }
+ if(mode==='peel'){
+  let skin=({potato:27,carrot:28,papaya:29,pine:30,mango:31})[kind]
+  const progress=clamp((amount+drag*.76)/4)
+  if(!prep23[skin]?.naturalWidth)paint23(whole,300,173,w,h)
+  else {
+   const layer=prep23[skin].mask ||=document.createElement('canvas')
+   if(layer.width!==w*2){
+    layer.width=w*2;layer.height=h*2
+    const c=layer.getContext('2d')
+    c.drawImage(prep23[whole],0,0,w*2,h*2)
+    c.globalCompositeOperation='source-atop'
+    c.fillStyle=({potato:'#be8a4e',carrot:'#c96225',pine:'#b78238',papaya:'#69962d',mango:'#bf8041'})[kind]
+    c.fillRect(0,0,w*2,h*2)
+    c.drawImage(prep23[skin],-w*(kind==='pine'?5.55:kind==='carrot'?1.6:3),-h*(kind==='pine'?4.4:3),w*8,h*8)
+   }
+   paint23(whole,300,173,w,h)
+   g.save();g.beginPath();g.rect(300-w/2+w*progress,90,w,180);g.clip()
+   g.drawImage(layer,300-w/2,173-h/2,w,h);g.restore()
+  }
+  for(let i=0;i<n;i++){
+   const f=clamp(amount-i)
+   g.save();g.translate(242-i*14,197+f*29);g.rotate(-.35+i*.16);g.beginPath();g.moveTo(0,-32);g.bezierCurveTo(-22,-4,18,15,0,35)
+   g.strokeStyle=({potato:'#ab7144',carrot:'#eb7225',pine:'#ae7930'})[kind]||'#73953d';g.lineWidth=6*f+.1;g.stroke();g.restore()
+  }
+ }else{
+  const left=300-w/2,step=w/5
+  if(amount<4){
+   g.save();g.beginPath();g.rect(left+step*amount,80,w,201);g.clip()
+   paint23(whole,300,173,w,h*(1-.035*drag));g.restore()
+   if(amount>.05&&mode==='cut'&&kind!=='herb')paint23(piece,left+step*amount+3,173,Math.min(step*.68,25),h*(.82-.14*Math.abs(amount-2)),0,Math.min(1,amount*2),false)
+  }
+  for(let j=0;j<n;j++){
+   let f=clamp(amount-j),count=mode==='grate'?3:kind==='garlic'||kind==='tofu'||kind==='herb'?3:1
+   for(let k=0;k<count;k++){
+    let a=left+step*(j+.6),b=173
+    let dest=177+j*39+k*9,dy=180+(j%2?17:-14)+k*24
+    let size=count===1?70:37
+    if(kind==='carrot')size=51-j*5
+    if(kind==='mango')size=75
+    if(mode==='grate')size=54
+    let ratio=clamp(prep23[piece].naturalHeight/prep23[piece].naturalWidth,.45,1.2)
+    paint23(piece,a+(dest-a)*f,b+(dy-b)*f-13*Math.sin(Math.PI*f),size*(.32+.68*f),size*ratio,.28*Math.sin(j*5+k*3)*f,f)
+   }
+  }
+  if(n===4)paint23(piece,378,170,kind==='carrot'?34:58,kind==='carrot'?34:55,.24,q)
+ }
+ if(active)tool23(mode==="peel"?300-w/2+w*(n+.5)/4:tx,mode,drag)
 }
 
 
