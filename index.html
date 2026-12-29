@@ -2239,9 +2239,9 @@ const kitchen21=(()=>{
  case 14:
  chop('papaya','ปอกมะละกอ','papaya','peel');chop('papaya','ขูดมะละกอเป็นเส้น','papaya','grate');let papaya=raw('papaya');step('wash','ล้างเส้นมะละกอและสะเด็ดน้ำ',papaya,'bowl',{from:papaya});
  chop('tomato','หั่นมะเขือเทศ');
- add('garlic','ใส่กระเทียมลงครก','mortar','mortar','garlic','place',12);add('chili','ใส่พริก','mortar','mortar','chili','place',8);step('pound','ตำพริกกับกระเทียม','mortar','mortar');
- add('sugar','เติมน้ำตาลปี๊บ','mortar','mortar','palmSugar','place');step('pound','ตำให้น้ำตาลละลาย','mortar','mortar');
- add('bean','ใส่ถั่วฝักยาว','mortar','mortar','bean','place');add('peanut','ใส่ถั่วลิสงและกุ้งแห้ง','mortar','mortar','peanut','sprinkle');add('driedshrimp','ใส่กุ้งแห้ง','mortar','mortar','dried','sprinkle');
+ add('garlic','ใส่กระเทียมลงครก','mortar','mortar','garlic','place',5);add('chili','ใส่พริก','mortar','mortar','chili','place',4);step('pound','ตำพริกกับกระเทียม','mortar','mortar');
+ add('sugar','เติมน้ำตาลปี๊บ','mortar','mortar','palmSugar','place',4);step('pound','ตำให้น้ำตาลละลาย','mortar','mortar');
+ add('bean','ใส่ถั่วฝักยาว','mortar','mortar','bean','place',8);add('peanut','ใส่ถั่วลิสงและกุ้งแห้ง','mortar','mortar','peanut','sprinkle');add('driedshrimp','ใส่กุ้งแห้ง','mortar','mortar','dried','sprinkle');
  step('pound','ตำเครื่องพอแตก','mortar','mortar');
  add('sauce','เติมน้ำปลาและมะขาม','mortar','mortar');add('limejuice','บีบมะนาว','mortar','mortar','limejuice','squeeze');
  pour(raw('tomato'),'ใส่มะเขือเทศ','mortar','mortar');pour(papaya,'ใส่เส้นมะละกอ','mortar','mortar');step('mortarFold','ตำสลับพลิกส่วนผสม','mortar','mortar');
@@ -2262,7 +2262,7 @@ const kitchen21=(()=>{
  add('coconut','เทกะทิ','main','pot');add('sugar','เติมน้ำตาลและเกลือ','main','pot','sugar','sprinkle');heat('อุ่นกะทิให้หอม','main','pot');
  pour('reserved','ใส่บัวลอยลงกะทิ','main','pot');stir('คนเบา ๆ','main','pot','foldmix');scoop('main','ตักบัวลอยลงชาม');break;
  case 18:
- riceCook();add('chili','ใส่พริกลงครก','mortar','mortar','chili','place',8);add('garlic','เติมกระเทียม','mortar','mortar','garlic','place',14);step('pound','โขลกพริกกับกระเทียม','mortar','mortar');
+ riceCook();add('chili','ใส่พริกลงครก','mortar','mortar','chili','place',4);add('garlic','เติมกระเทียม','mortar','mortar','garlic','place',5);step('pound','โขลกพริกกับกระเทียม','mortar','mortar');
  oil();pour('mortar','ใส่พริกกระเทียม');stir('ผัดให้หอม');add('meat','ใส่เนื้อสับ');stir('ผัดเนื้อให้สุก');add('sauce','เติมซอสปรุงรส');add('leaf','ใส่ใบกะเพรา');stir('คลุกกะเพรากับเนื้อ');
  scoop('rice','ตักข้าวลงจาน',false,{x:43,y:0});scoop('main','ราดกะเพราข้างข้าว',false,{x:-42,y:0});friedEgg();scoop('eggpan','ยกไข่ดาวโปะข้าว',true,{x:35,y:0});break;
  case 19:
@@ -2291,11 +2291,11 @@ K.isSoup=()=>[5,7,12,15,17].includes(dish);
 K.geom=(vessel='pan',side)=>{
  if(side==='source')return {x:142,y:vessel==='mortar'?152:170,rx:105,ry:vessel==='mortar'?44:76,vessel,source:true};
  if(side==='target'){
- if(K.stage.action==='place'&&vessel!=='plate')return {x:421,y:176,rx:vessel==='mortar'?86:108,ry:vessel==='mortar'?42:79,vessel,target:true}
+ if(K.stage.action==='place'&&vessel!=='plate')return {x:421,y:vessel==='mortar'?145:176,rx:vessel==='mortar'?95:108,ry:vessel==='mortar'?42:79,vessel,target:true}
  return{x:428,y:176,rx:115,ry:85,vessel:K.isSoup()?'bowl':'plate',target:true}
  }
  if(vessel==='pan')return{x:294,y:151,rx:130,ry:78,vessel};
- if(vessel==='mortar')return{x:300,y:162,rx:86,ry:42,vessel};
+ if(vessel==='mortar')return{x:300,y:145,rx:95,ry:42,vessel};
  if(vessel==='board')return{x:300,y:183,rx:156,ry:100,vessel};
  if(vessel==='plate')return{x:300,y:179,rx:138,ry:102,vessel:K.isSoup()?'bowl':'plate'};
  return{x:300,y:179,rx:130,ry:91,vessel};
@@ -2571,7 +2571,7 @@ K.drawTools=()=>{
  }
  if(a==='pound'||a==='mortarFold'&&K.count%2===0){
  let y=p?Math.max(103,Math.min(190,p.y)):110,x=p?Math.min(345,Math.max(274,p.x)):325;
- {let im=mortarArt20,tip=174+clamp((y-110)/76)*39+geo.y-172;g.drawImage(im,im.width*.625,0,im.width*.375,im.height,x-29,tip-124,109,124);mortarFront20(geo.x,geo.y,1)}if(!p){guide(325,110,26);arrow(306,120,289,186)}return
+ {let im=mortarArt20,tip=geo.y-15+clamp((y-110)/76)*37;g.drawImage(im,im.width*.625,0,im.width*.375,im.height,x-29,tip-124,109,124);mortarFront20(geo.x,geo.y,1)}if(!p){guide(325,110,26);arrow(306,120,289,186)}return
  }
  if(a==='blend'){
  let x=geo.x,y=geo.y-45;path([[x,y-81],[x,y+46]],'#c8d2cb',17);oval(x,y+47,22,12,'#abb8b0');box(x-16,y-80,32,63,12,'#d9e5db');oval(x,y-53,7,9,p?'#8bad4d':'#d99962');hand(4,x+4,y-58,-.2,178);
@@ -2951,9 +2951,9 @@ K.release=p=>{
  }else if(a==='pound'||a==='mortarFold'){
  let flip=a==='mortarFold'&&K.count%2===1;
  if(flip?h.start.y-p.y>38:p.y-h.start.y>32){
- K.count++;let list=K.units(s.loc);
+ K.count++;K.hit26=K.time;let list=K.units(s.loc);
  for(let b of list){
- if(!flip){b.cut=Math.min(1,b.cut+.25);if(['garlic','chili','sugar','peanut'].includes(b.kind))b.w=Math.max(.28,b.w*.8)}
+ if(!flip){b.cut=Math.min(1,b.cut+.25);if(['garlic','chili','sugar','peanut'].includes(b.kind))b.w=Math.max(.78,b.w*.93)}
  else {b.x*=.98;b.y*=.97;b.a+=.17;if(['sauce','limejuice','sugar'].includes(b.kind))b.absorbed=true;b.coat=Math.min(1,b.coat+.25)}
  }
  K.sound(flip?'place':'cut2',30);K.updateProgress(K.count/(a==='pound'?4:8))
@@ -3329,7 +3329,7 @@ K.leaf25=function(x,y,w,h){
 K.paint25=paint23;const source25=K.source
 K.source=()=>{
  const s=K.stage
- if(s.action==='place'&&!servingKey(s))return {x:162,y:176,rx:s.kind==='leaf'?54:69,ry:s.kind==='leaf'?40:51,vessel:'bowl',source:true}
+ if(s.action==='place'&&!servingKey(s))return {x:162,y:s.loc==='mortar'?150:176,rx:s.kind==='leaf'?54:69,ry:s.kind==='leaf'?40:51,vessel:'bowl',source:true}
  const o=source25()
  if(s.action==='scoop'&&s.from==='main'&&K.isSoup())o.vessel='pot'
  return o
@@ -3391,6 +3391,101 @@ function utensil25(id){
  const ladle=id==='ladle'
  portionArt(id,ladle?36:41,0,146,ladle?64:60)
  g.restore()
+}
+
+
+const mortarKinds26=['chili','garlic','sugar','bean','peanut','driedshrimp']
+function piece26(b,x,y,a,scale=1){
+ const kind=b.kind,cut=b.cut||0
+ g.save();g.translate(x,y);g.rotate(a);g.scale(scale,scale)
+ g.shadowColor='#39120899';g.shadowBlur=3;g.shadowOffsetY=2
+ if(kind==='garlic'){
+  if(cut<.5)paint23(4,0,0,35,25-cut*9,0,1,false)
+  else paint23(13,0,0,36,25,0,1,false)
+ }else if(kind==='chili'){
+  if(cut<.5){
+   g.scale(1-cut*.46,1.15);tamPiece({type:'red',x:0,y:0,w:52,a:0,i:b.id})
+  }else{
+   for(let i=0;i<5;i++){
+    const u=i*2.4+b.id,r=Math.sqrt(i)*8,xx=r*Math.cos(u),yy=r*.62*Math.sin(u)
+    tamPiece({type:'fleck',x:xx,y:yy,w:14-i*.8,a:u,i})
+    oval(xx+3,yy-3,1.9,1.25,'#ffdf82')
+   }
+  }
+ }else if(kind==='driedshrimp')paint23(20,0,0,20,16,0,1,false)
+ else tamPiece({type:kind==='sugar'?'palm':kind,x:0,y:0,w:kind==='bean'?40:kind==='sugar'?34-13*cut:17,a:0,i:b.id})
+ g.restore()
+}
+const oldContents26=K.contents,oldItem26=K.item
+K.item=(b,scale=1)=>{
+ if((b.kind==='chili'||b.kind==='garlic')&&b.cut>=.5&&b.root===b.kind&&[14,18].includes(dish)){
+  piece26(b,b.x,b.y-b.height,b.a,scale*.88);return
+ }
+ oldItem26(b,scale)
+}
+K.contents=(loc,geo,opts={})=>{
+ if(geo.vessel!=='mortar'||loc!=='mortar')return oldContents26(loc,geo,opts)
+ const list=K.units(loc).filter(b=>!b.fall||K.time-b.fall.start>=260)
+ const food=list.filter(b=>mortarKinds26.includes(b.kind)&&!b.absorbed)
+ const other=list.filter(b=>!mortarKinds26.includes(b.kind))
+ const fill=Math.min(1,other.filter(b=>b.nodes).length/45)
+ g.save();g.translate(geo.x,geo.y)
+ g.beginPath();g.ellipse(0,-2,87,33,0,0,tau);g.clip()
+ const y=11-fill*9
+ if(food.length){
+  oval(0,y+4,65,20,'#300e0d88')
+  oval(0,y,58,18,'#9c421844')
+ }
+ g.restore()
+ if(other.length)oldContents26(loc,{...geo,y:geo.y+6,rx:83,ry:28},{list:other,surf:false})
+ g.save();g.translate(geo.x,geo.y)
+ g.beginPath();g.ellipse(0,-2,89,37,0,0,tau);g.clip()
+ const pulse=Math.sin(pi*clamp((K.time-(K.hit26??-1000))/230))
+ for(const b of food.sort((a,b)=>a.y-b.y)){
+  const x=b.x*.63,dy=y+b.y*.29
+  const scale=(1-fill*.37)*(1-.12*pulse)
+  oval(x,dy+6,15*scale,5*scale,'#260c08aa')
+  piece26(b,x+Math.sin(b.id)*pulse*5,dy+Math.cos(b.id)*pulse*3,b.a+pulse*.25,scale)
+ }
+ g.restore()
+}
+function base26(b,dst,f){
+ const n=K.inventory[b.root].count,i=K.items.filter(v=>v.root===b.root&&v.id<b.id).length
+ const ang=i*2.4+(b.kind==='chili'?1.7:.1),r=Math.sqrt((i+.5)/n)
+ return {x:Math.cos(ang)*r*81+(f.x-dst.x)*.32,y:Math.sin(ang)*r*53+(f.y-dst.y)*.38}
+}
+const finish26=K.finishTransfer
+K.finishTransfer=()=>{
+ const dst=K.target(),f=K.flight,items=K.units('hand')
+ finish26()
+ if(dst.vessel==='mortar'&&f)for(const b of items)Object.assign(b,base26(b,dst,f))
+}
+const transfer26=K.drawTransfer
+K.drawTransfer=()=>{
+ const s=K.stage
+ if(s.action!=='place'||s.loc!=='mortar')return transfer26()
+ const src=K.source(),dst=K.target(),f=K.flight,p=K.hold?.p||src
+ K.bowl(src);K.bowl(dst);K.contents(s.loc,dst)
+ const items=K.units(s.from)
+ for(const b of items)piece26(b,src.x+b.x*.59,src.y+b.y*.52,b.a)
+ if(!K.carry.length&&!K.lock){
+  arrow(src.x+src.rx+19,src.y,dst.x-124,dst.y)
+  if(items.length){const b=items[0];hand(4,src.x+b.x*.59+4,src.y+b.y*.52-9,-.61,124)}
+ }
+ const q=f?clamp((K.time-f.start)/470):0
+ const t=easePlate(q/.86),drop=clamp((q-.12)/.74)
+ const x=f?f.ox:p.x,y=f?f.oy:p.y
+ if(K.carry.length&&!f)guide(dst.x,dst.y,31)
+ for(const [i,b] of K.units('hand').entries()){
+  const end=f?base26(b,dst,f):{x:0,y:0}
+  const ex=dst.x+end.x*.63,ey=dst.y+11+end.y*.29
+  const xx=(x+i*10)*(1-t)+ex*t
+  const yy=(y-13)*(1-t)+ey*t-6*Math.sin(drop*pi)
+  if(f)oval(ex,ey+6,9+t*6,3+t*2,'#24090888')
+  piece26(b,xx,yy,b.a,1+.08*(1-t))
+ }
+ if(f||!K.carry.length)K.bowl(dst,true)
+ if(K.carry.length){g.save();g.globalAlpha=1-easePlate(q/.65);hand(4,x+4+30*q,y-19-38*q,-.45,130);g.restore()}
 }
 
 
