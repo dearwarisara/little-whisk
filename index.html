@@ -3087,6 +3087,121 @@ K.finishTransfer=()=>{
  if(dish===18&&K.stage.action==='scoop'&&K.stage.loc==='plate')for(const b of K.units('hand'))b.plating=K.stage.from
  originalLanding()
 }
+/* Shared serving renderer. Keep the original ingredient inventory for scoring, undo and garnish. */
+const menuArt=['omurice','pasta','shortcake','curry','pancakes','carrotSoup','omelette','udon','softEgg','crepeWrap','gratin','tomYum','padThai','somTam','greenCurry','pineRice','buaLoi','mango','ladle','plainCake','plainPancake','plainCrepe']
+for(const name of menuArt){let im=new Image();im.src='lw-'+name+'.png';servingArt[name]=im}
+const recipePlates=[
+ {eggpan:'omurice'},{main:'pasta'},{tin:'shortcake'},{rice:'steamed-rice',main:'curry'},
+ {pan0:'pancakes',pan1:'pancakes',pan2:'pancakes'},{main:'carrotSoup'},{eggpan:'omelette'},
+ {drained:'udon',main:'curry'},{main:'pasta',eggpan:'fried-egg'},{crepe:'crepeWrap'},
+ {rice:'steamed-rice',main:'curry',eggpan:'softEgg'},{tin:'gratin'},{main:'tomYum'},
+ {main:'padThai'},{mortar:'somTam'},{main:'greenCurry'},{main:'pineRice'},{main:'buaLoi'},
+ {},{rice:'steamed-rice',mango:'mango'}
+]
+const baseTransfer=K.drawTransfer,baseContents=K.contents,baseLanding=K.finishTransfer
+function servingKey(s){
+ if(s.loc!=='plate'||dish===18)return null
+ if(dish===19&&s.action==='place'&&s.from?.includes('mango'))return 'mango'
+ if(s.action==='scoop'&&recipePlates[dish]?.[s.from])return s.from
+ return null
+}
+K.finishTransfer=()=>{
+ const k=servingKey(K.stage)
+ if(k)for(const b of K.units('hand'))b.mealLayer=k
+ baseLanding()
+}
+function portionArt(id,x,y,w,h,angle=0,opacity=1){
+ if(!servingArt[id]?.naturalWidth||w<1||opacity<=0)return
+ g.save();g.translate(x,y);g.rotate(angle);g.globalAlpha*=clamp(opacity)
+ g.shadowColor='#60391d45';g.shadowBlur=5;g.shadowOffsetY=3
+ g.drawImage(servingArt[id],-w/2,-h/2,w,h);g.restore()
+}
+function platedMeal(geo,landing=0){
+ const stage=K.stage,current=servingKey(stage),items=K.units('plate')
+ const layers=recipePlates[dish]
+ const fraction=k=>k===current?clamp((K.moved+K.carry.length*landing)/Math.max(K.quota(),1)):items.some(b=>b.mealLayer===k)?1:0
+ const final=stage.action==='decorate'
+ g.save();K.clip(geo);g.translate(geo.x,geo.y);g.scale(geo.rx/120,geo.ry/100)
+ for(let [k,id] of Object.entries(layers)){
+  const n=fraction(k);if(!n)continue
+  let f=Math.sqrt(n),x=0,y=0,w=185,h=152,a=0
+  if(k==='rice'){x=39;w=121;h=143;a=-.18}
+  if(id==='curry'){x=dish===7?-16:-42;w=dish===7?154:121;h=139;a=.09}
+  if(id==='softEgg'){x=39;w=110;h=104}
+  if(id==='fried-egg'){x=21;y=-6;w=106;h=98}
+  if(id==='mango'){x=-48;w=110;h=137;a=-.12}
+  if(id==='omurice'){w=194;h=125}if(id==='shortcake'){w=166;h=148;if(!final)id='plainCake'}
+  if(id==='crepeWrap'){w=173;h=148;if(!final)id='plainCrepe'}
+  if(id==='pancakes'){
+   if(final){if(k==='pan0')portionArt(id,0,0,171,156);continue}
+   y=15-11*Number(k.slice(-1));id='plainPancake';w=163;h=116
+  }
+  if(['tomYum','greenCurry','buaLoi','carrotSoup'].includes(id)){w=232;h=190}
+  if(id==='udon'){w=217;h=172}
+  const whole=['eggpan','tin','crepe','pan0','pan1','pan2'].includes(k)
+  if(whole){y-=14*(1-n);f=.94+.06*n}
+  if(id==='mango'){g.save();g.beginPath();g.rect(-120,-96,145,192*n);g.clip();f=1}
+  portionArt(id,x,y,w*f,h*f,a,whole?n:1)
+  if(id==='mango')g.restore()
+ }
+ g.restore()
+ const extra=items.filter(b=>!b.mealLayer&&(!final||![2,4,9].includes(dish)))
+  const coconut=extra.filter(b=>b.kind==='coconut')
+ if(dish===19&&coconut.length){
+ g.save();g.translate(geo.x,geo.y);g.scale(geo.rx/120,geo.ry/100)
+ g.beginPath();g.moveTo(14,-33)
+ for(let j=0;j<Math.ceil(65*clamp(coconut.length/20));j++)g.lineTo(36+25*Math.sin(j*.26-1.2),j-33)
+ g.strokeStyle='#fff9ebdf';g.lineWidth=6;g.lineCap='round';g.stroke();g.restore()
+ }
+ const visible=extra.filter(b=>!(dish===19&&b.kind==='coconut'))
+ if(visible.length)baseContents('plate',geo,{list:visible,surf:false})
+}
+K.contents=(loc,geo,opts={})=>{
+ if(dish!==18&&loc==='plate'&&!opts.list&&K.units(loc).some(b=>b.mealLayer)&&!(dish===9&&K.stage.action==='fold')){
+  platedMeal(geo);return
+ }
+ return baseContents(loc,geo,opts)
+}
+K.drawTransfer=()=>{
+ const s=K.stage,k=servingKey(s)
+ if(!k)return baseTransfer()
+ const id=recipePlates[dish][k],src=K.source(),dst=K.target()
+ const art=id==='pancakes'?'plainPancake':id==='crepeWrap'?'plainCrepe':id==='shortcake'?'plainCake':id
+ if(!servingArt[art]?.naturalWidth)return baseTransfer()
+ const soup=['tomYum','greenCurry','carrotSoup','buaLoi','curry'].includes(id)
+ const noodle=['pasta','padThai','udon'].includes(id)
+ const a=K.flight,q=a?clamp((K.time-a.start)/470):0,land=easePlate((q-.13)/.72)
+ const lift=K.carry.length?easePlate((K.time-K.liftTime)/155):0
+ const left=clamp(1-(K.moved+lift*K.carry.length)/K.quota())
+ K.bowl(src);K.bowl(dst)
+ const w=(s.whole?145:178)*Math.sqrt(left)
+ portionArt(art,src.x,src.y,w,w*(k==='mortar'?.46:.78),.04)
+ if(k==='mortar')K.bowl(src,true)
+ platedMeal(dst,land)
+ if(K.lock)return
+ const p=K.hold?.p||src,exit=easePlate((q-.52)/.48),reach=easePlate(q*3.3)
+ if(!a){if(!K.carry.length){guide(src.x,src.y,35);arrow(238,192,328,192)}guide(dst.x+(s.anchor?.x||0)*dst.rx/120,dst.y,33)}
+ const x=a?a.ox+(a.x-a.ox)*reach+exit*46:p.x
+ const y=a?a.oy+(a.y-a.oy)*reach-32*Math.sin(q*pi)-exit*30:p.y
+ let flow=Math.sin(pi*clamp((q-.08)/.8))
+ if(a&&flow>0&&soup){
+ const col={tomYum:'#d45b22',greenCurry:'#98a64e',carrotSoup:'#ec882d',buaLoi:'#fff2dc',curry:'#a24c1b'}[id]
+ path([[x-5,y],[a.x,a.y+6]],col,13*flow);path([[x-7,y],[a.x-2,a.y+5]],'#fff6cb6b',3*flow)
+ oval(a.x,a.y+5,flow*29,flow*10,'#fff9dc50')
+ }
+ if(a&&noodle&&flow>0)for(let j=0;j<6;j++){
+ g.beginPath();g.moveTo(x-15+5*j,y)
+ g.bezierCurveTo(x-19+j*6,y+48*flow,a.x+18*Math.sin(j),a.y-12,a.x+j*5-14,a.y+7)
+ g.strokeStyle=id==='udon'?'#ffe7b0':'#e89b36';g.lineWidth=flow*(id==='udon'?4:2);g.stroke()
+ }
+ g.save();g.globalAlpha*=1-exit;g.translate(x,y);g.rotate(-.42*q)
+ portionArt(soup?'ladle':k==='rice'||id==='pineRice'?'paddle':'spatula',31,-32,135,135)
+ const size=s.whole?105:65
+ portionArt(art,-4*land,6*land,size,size*.8,0,lift*(1-land))
+ g.restore()
+}
+
+
 K.install=()=>{
  const oldHome=home;
  home=()=>{if(K.loop){stopVoice(K.loop);K.loop=null}K.active=false;K.hold=null;K.carry=[];K.flight=null;oldHome()};
